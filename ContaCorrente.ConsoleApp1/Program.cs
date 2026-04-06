@@ -1,58 +1,55 @@
 ﻿using System.Collections;
 using System.Data.Common;
 using System.Security.Cryptography;
-
-string? pessoa2 = "Pessoa2";
-decimal saldo2 = 3000;
-
-int id = RandomNumberGenerator.GetInt32(1, 500);
-string? pessoa = "Kauan S.";
-decimal saldo = 1200;
-decimal LimiteDisponivel = 1500;
-
-Console.WriteLine("=====================");
-Console.WriteLine($"Conta Corrente {id} de {pessoa}");
-Console.WriteLine("=====================");
-Console.WriteLine("[1] - Saque");
-Console.WriteLine("[2] - Deposito");
-Console.WriteLine("[3] - Consulta de saldo");
-Console.WriteLine("[S] - Saiar");
-
-Console.WriteLine(" ");
-
-Console.Write("Digite uma opção: ");
-string? opcaoSelecionada = Console.ReadLine()?.ToUpper();
-
-if (opcaoSelecionada == "S")
+using System.Security.Cryptography.X509Certificates;
+class Inicio()
 {
-    return;
-}
+    static void Main(string[] args)
+    {
+        Banco primeiraConta = new Banco();
+        primeiraConta.titular = "Kauan S.";
+        primeiraConta.saldo = 1500;
+        primeiraConta.LimiteDisponivel = 1800;
 
-switch (opcaoSelecionada)
-{
-    case "1":
-        Console.Write("Digite um valor para Sacar: ");
-        decimal valor = Convert.ToDecimal(Console.ReadLine());
+        Banco segundaConta = new Banco();
+        segundaConta.titular = "Segunda Pessoa";
+        segundaConta.saldo = 2000;
+        segundaConta.LimiteDisponivel = 2300;
 
-        saldo = -valor;
 
-        Console.WriteLine($"Voce tinha: {saldo}, Voce Sacou: {valor}");
-        return;
-    case "2":
-        Console.Write("Digite um valor para depositar: ");
-        decimal depositar = Convert.ToDecimal(Console.ReadLine());
+        Console.WriteLine("=====================");
+        Console.WriteLine($"Conta Corrente de {primeiraConta.titular}");
+        Console.WriteLine("=====================");
+        Console.WriteLine("[1] - Saque");
+        Console.WriteLine("[2] - Deposito");
+        Console.WriteLine("[3] - Consulta de saldo");
+        Console.WriteLine("[S] - Sair");
 
-        depositar -= saldo;
-        depositar += saldo2;
+        Console.WriteLine(" ");
 
-        Console.WriteLine($"Voce Depositou para o {pessoa2} o valor de {depositar}.");
+        Console.Write("Digite uma opção: ");
+        string? opcaoSelecionada = Console.ReadLine()?.ToUpper();
 
-        return;
-    case "3":
-        Console.WriteLine($"O seu Saldo é {saldo}, seu limite é {LimiteDisponivel}");
+        if (opcaoSelecionada == "S")
+        {
+            return;
+        }
 
-        return;
-    default:
-        Console.WriteLine("Digite algo valido, tente novamente");
-        return;
+        switch (opcaoSelecionada)
+        {
+            case "1":
+                primeiraConta.Saque();
+                return;
+
+            case "2":
+                primeiraConta.TranferirPara(segundaConta);
+                return;
+            case "3":
+                primeiraConta.Consulta();
+                return;
+            default:
+                Console.WriteLine("Digite algo valido, tente novamente");
+                return;
+        }
+    }
 }
