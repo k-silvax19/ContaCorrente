@@ -9,47 +9,45 @@ class Inicio()
         Banco primeiraConta = new Banco();
         primeiraConta.titular = "Kauan S.";
         primeiraConta.saldo = 1500;
-        primeiraConta.LimiteDisponivel = 1800;
+        primeiraConta.limiteDisponivel = 1800;
 
         Banco segundaConta = new Banco();
         segundaConta.titular = "Segunda Pessoa";
         segundaConta.saldo = 2000;
-        segundaConta.LimiteDisponivel = 2300;
+        segundaConta.limiteDisponivel = 2300;
 
+        EscreverMenu menu = new EscreverMenu();
+        Banco contaAcessada = primeiraConta;
 
-        Console.WriteLine("=====================");
-        Console.WriteLine($"Conta Corrente de {primeiraConta.titular}");
-        Console.WriteLine("=====================");
-        Console.WriteLine("[1] - Saque");
-        Console.WriteLine("[2] - Deposito");
-        Console.WriteLine("[3] - Consulta de saldo");
-        Console.WriteLine("[S] - Sair");
-
-        Console.WriteLine(" ");
-
-        Console.Write("Digite uma opção: ");
-        string? opcaoSelecionada = Console.ReadLine()?.ToUpper();
-
-        if (opcaoSelecionada == "S")
+        while (true)
         {
-            return;
-        }
+            string? opcaoSelecionada = menu.Menu(contaAcessada);
 
-        switch (opcaoSelecionada)
-        {
-            case "1":
-                primeiraConta.Saque();
+            if (opcaoSelecionada == "S")
+            {
                 return;
+            }
 
-            case "2":
-                primeiraConta.TranferirPara(segundaConta);
-                return;
-            case "3":
-                primeiraConta.Consulta();
-                return;
-            default:
-                Console.WriteLine("Digite algo valido, tente novamente");
-                return;
+            switch (opcaoSelecionada)
+            {
+                case "1":
+                    menu.FazerSaque(contaAcessada);
+                    break;
+                case "2":
+                    menu.FazerDeposito(contaAcessada);
+                    break;
+                case "3":
+                    menu.Transfer(contaAcessada, segundaConta);
+                    break;
+
+                case "4":
+                    primeiraConta.Consulta(primeiraConta.saldo);
+                    break;
+
+                default:
+                    Console.WriteLine("Digite algo valido, tente novamente");
+                    break;
+            }
         }
     }
 }

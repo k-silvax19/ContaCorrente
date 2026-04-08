@@ -1,36 +1,40 @@
+using System.ComponentModel;
+
 class Banco()
 {
     public string? titular;
-
     public decimal saldo;
-
-    public decimal LimiteDisponivel;
-
-    public void Saque()
+    public decimal deposito;
+    public decimal transfer;
+    public decimal valor;
+    public decimal limiteDisponivel;
+    public bool Saque(decimal valor)
     {
-        Console.Write("Digite um valor para Sacar: ");
-        decimal valor = Convert.ToDecimal(Console.ReadLine());
+        if (valor >= saldo + limiteDisponivel)
+            return false;
+        saldo -= valor;
 
-        saldo = -valor;
-
-        Console.WriteLine($"Voce Sacou: {valor}");
-        return;
+        return true;
     }
 
-    public void TranferirPara(Banco contaSecundariaTranferir)
+    public void Deposito(decimal depositar)
     {
-        Console.Write("Digite um valor para depositar: ");
-        decimal depositar = Convert.ToDecimal(Console.ReadLine());
-
-        saldo -= depositar;
-        contaSecundariaTranferir.saldo += depositar;
-
-        Console.WriteLine($"o valor de: {depositar} foi depositado com sucesso!");
+        saldo += deposito;
     }
 
-    public void Consulta()
+    public bool TranferirPara(Banco contaSecundariaTranferir, decimal transfer)
     {
-        Console.WriteLine($"O seu Saldo é {saldo}, seu limite é {LimiteDisponivel}");
+        bool deuBoaDeposito = this.Saque(transfer);
+
+        if (!deuBoaDeposito)
+            return false;
+        contaSecundariaTranferir.Deposito(transfer);
+
+        return true;
     }
 
+    public void Consulta(decimal saldo)
+    {
+        Console.WriteLine($"O seu Saldo é {saldo}, seu limite é {limiteDisponivel}");
+    }
 }
